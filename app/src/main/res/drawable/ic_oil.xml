@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Cap Red -->
+    <path
+        android:fillColor="#E53935"
+        android:pathData="M28,8 L36,8 L36,14 L28,14 Z"/>
+    <!-- Bottle Neck -->
+    <path
+        android:fillColor="#FFF59D"
+        android:pathData="M26,14 L38,14 L38,22 L26,22 Z"/>
+    <!-- Bottle Body & Yellow Oil -->
+    <path
+        android:fillColor="#FBC02D"
+        android:pathData="M20,22 L44,22 L48,52 C48,56 44,58 40,58 L24,58 C20,58 16,56 16,52 Z"/>
+    <path
+        android:fillColor="#F57F17"
+        android:pathData="M22,30 L42,30 L44,50 C44,54 40,54 38,54 L26,54 C24,54 20,54 20,50 Z"/>
+</vector>

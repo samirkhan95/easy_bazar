@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Potato Body -->
+    <path
+        android:fillColor="#D7CCC8"
+        android:pathData="M16,24 C10,36 18,52 36,52 C50,52 56,38 48,22 C40,14 24,14 16,24 Z"/>
+    <path
+        android:fillColor="#A1887F"
+        android:pathData="M20,28 C16,36 22,46 36,46 C46,46 50,34 44,24 C38,18 26,18 20,28 Z"/>
+    <!-- Potato dots -->
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M24,30 A2,2 0 1,0 24,34 A2,2 0 1,0 24,30 Z"/>
+    <path
+        android:fillColor="#6D4C41"
+        android:pathData="M38,36 A2,2 0 1,0 38,40 A2,2 0 1,0 38,36 Z"/>
+</vector>

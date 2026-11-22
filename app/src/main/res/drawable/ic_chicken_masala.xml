@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Chicken leg/meat shape -->
+    <path
+        android:fillColor="#F3B998"
+        android:pathData="M24,20 C14,24 14,44 26,50 C38,56 52,48 50,32 C48,16 34,16 24,20 Z"/>
+    <path
+        android:fillColor="#E29A73"
+        android:pathData="M30,24 C22,28 22,42 30,46 C40,50 48,44 46,32 C44,22 36,22 30,24 Z"/>
+    <!-- Bone -->
+    <path
+        android:fillColor="#FFF4EA"
+        android:pathData="M16,18 C12,14 6,18 10,24 L22,32 L26,24 Z"/>
+    <path
+        android:fillColor="#EBD3C0"
+        android:pathData="M10,16 A3,3 0 1,0 10,22 A3,3 0 1,0 10,16 Z"/>
+    <path
+        android:fillColor="#EBD3C0"
+        android:pathData="M14,12 A3,3 0 1,0 14,18 A3,3 0 1,0 14,12 Z"/>
+</vector>

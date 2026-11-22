@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Tomato Body -->
+    <path
+        android:fillColor="#F44336"
+        android:pathData="M32,16 C12,16 8,48 32,54 C56,48 52,16 32,16 Z"/>
+    <path
+        android:fillColor="#D32F2F"
+        android:pathData="M32,22 C18,22 14,46 32,50 C50,46 46,22 32,22 Z"/>
+    <!-- Stem & Leaf -->
+    <path
+        android:fillColor="#388E3C"
+        android:pathData="M32,10 L30,16 L22,14 L28,18 L24,24 L32,20 L40,24 L36,18 L42,14 L34,16 Z"/>
+</vector>

@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#8C5226"
+        android:pathData="M12,34 C12,52 52,52 52,34 Z"/>
+    <path
+        android:fillColor="#683917"
+        android:pathData="M16,42 C22,49 42,49 48,42 Z"/>
+    <!-- Bright Turmeric Powder -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M12,34 C12,18 32,14 52,34 Z"/>
+    <path
+        android:fillColor="#FFC107"
+        android:pathData="M16,34 C20,22 34,18 46,34 Z"/>
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M22,34 C26,26 36,24 42,34 Z"/>
+    <!-- Turmeric Root Pieces beside bowl -->
+    <path
+        android:fillColor="#FFA000"
+        android:pathData="M6,42 C4,38 8,36 12,38 C14,40 10,46 6,42 Z"/>
+    <path
+        android:fillColor="#FF8F00"
+        android:pathData="M52,42 C56,40 60,44 56,48 C52,46 50,44 52,42 Z"/>
+</vector>

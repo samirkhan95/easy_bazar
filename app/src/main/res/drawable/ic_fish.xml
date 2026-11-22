@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Fish body -->
+    <path
+        android:fillColor="#5A96BA"
+        android:pathData="M8,32 C16,14 44,16 54,30 C44,48 16,50 8,32 Z"/>
+    <!-- Fish tail -->
+    <path
+        android:fillColor="#3D7395"
+        android:pathData="M8,32 L2,20 L4,32 L2,44 Z"/>
+    <!-- Fish belly -->
+    <path
+        android:fillColor="#E2F0F7"
+        android:pathData="M16,35 C24,45 42,42 50,32 C40,38 24,38 16,35 Z"/>
+    <!-- Fish fins -->
+    <path
+        android:fillColor="#3D7395"
+        android:pathData="M28,21 C32,14 38,16 38,21 Z"/>
+    <path
+        android:fillColor="#3D7395"
+        android:pathData="M30,42 C34,48 40,46 38,42 Z"/>
+    <!-- Eye -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,26 A3,3 0 1,0 46,32 A3,3 0 1,0 46,26 Z"/>
+    <path
+        android:fillColor="#1A3344"
+        android:pathData="M47,28 A1.5,1.5 0 1,0 47,31 A1.5,1.5 0 1,0 47,28 Z"/>
+</vector>

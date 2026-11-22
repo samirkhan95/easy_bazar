@@ -1,0 +1,17 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Shaker Top Cap -->
+    <path
+        android:fillColor="#90A4AE"
+        android:pathData="M22,12 C22,8 42,8 42,12 L44,20 L20,20 Z"/>
+    <!-- Shaker Glass Body -->
+    <path
+        android:fillColor="#ECEFF1"
+        android:pathData="M20,20 L44,20 L48,50 C48,54 44,56 40,56 L24,56 C20,56 16,54 16,50 Z"/>
+    <path
+        android:fillColor="#CFD8DC"
+        android:pathData="M24,24 L40,24 L44,48 C44,52 40,52 38,52 L26,52 C24,52 20,52 20,48 Z"/>
+</vector>

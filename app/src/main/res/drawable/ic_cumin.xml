@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#8C5226"
+        android:pathData="M12,34 C12,52 52,52 52,34 Z"/>
+    <path
+        android:fillColor="#683917"
+        android:pathData="M16,42 C22,49 42,49 48,42 Z"/>
+    <!-- Dark Cumin Earth Brown Powder -->
+    <path
+        android:fillColor="#5D4037"
+        android:pathData="M12,34 C12,18 32,14 52,34 Z"/>
+    <path
+        android:fillColor="#3E2723"
+        android:pathData="M16,34 C20,22 34,18 46,34 Z"/>
+    <path
+        android:fillColor="#4E342E"
+        android:pathData="M22,34 C26,26 36,24 42,34 Z"/>
+
+    <!-- Elongated Cumin Seeds Overlay -->
+    <path
+        android:strokeColor="#D7CCC8"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M22,28 Q25,25 28,27"/>
+    <path
+        android:strokeColor="#BCAAA4"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M34,22 Q37,20 40,23"/>
+    <path
+        android:strokeColor="#D7CCC8"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M28,33 Q31,30 34,32"/>
+    <path
+        android:strokeColor="#BCAAA4"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M16,32 Q19,29 22,31"/>
+    <path
+        android:strokeColor="#D7CCC8"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M40,30 Q43,28 45,31"/>
+</vector>

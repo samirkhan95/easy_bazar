@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Bowl Base -->
+    <path
+        android:fillColor="#8C5226"
+        android:pathData="M12,34 C12,52 52,52 52,34 Z"/>
+    <path
+        android:fillColor="#683917"
+        android:pathData="M16,42 C22,49 42,49 48,42 Z"/>
+    <!-- Olive Tan / Golden Khaki Coriander Powder -->
+    <path
+        android:fillColor="#C0CA33"
+        android:pathData="M12,34 C12,18 32,14 52,34 Z"/>
+    <path
+        android:fillColor="#9E9D24"
+        android:pathData="M16,34 C20,22 34,18 46,34 Z"/>
+    <path
+        android:fillColor="#827717"
+        android:pathData="M22,34 C26,26 36,24 42,34 Z"/>
+
+    <!-- Round Golden Coriander Seeds Overlay -->
+    <path
+        android:fillColor="#DCE775"
+        android:pathData="M24,26 A2,2 0 1,0 24,30 A2,2 0 1,0 24,26 Z"/>
+    <path
+        android:fillColor="#F0F4C3"
+        android:pathData="M35,21 A2.2,2.2 0 1,0 35,25.4 A2.2,2.2 0 1,0 35,21 Z"/>
+    <path
+        android:fillColor="#DCE775"
+        android:pathData="M43,28 A2,2 0 1,0 43,32 A2,2 0 1,0 43,28 Z"/>
+    <path
+        android:fillColor="#F0F4C3"
+        android:pathData="M18,31 A1.8,1.8 0 1,0 18,34.6 A1.8,1.8 0 1,0 18,31 Z"/>
+    <path
+        android:fillColor="#DCE775"
+        android:pathData="M31,31 A2,2 0 1,0 31,35 A2,2 0 1,0 31,31 Z"/>
+</vector>

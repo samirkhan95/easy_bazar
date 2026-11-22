@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+
+    <!-- Curved Stem -->
+    <path
+        android:fillColor="#1B5E20"
+        android:pathData="M16,16 C18,10 24,8 28,10 C26,13 24,16 22,19 C20,18 18,17 16,16 Z"/>
+
+    <!-- Calyx / Green Cap -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M19,17 C23,15 30,16 34,20 C32,24 28,26 24,25 C21,24 19,21 19,17 Z"/>
+
+    <!-- Main Green Chilli Pepper Pod -->
+    <path
+        android:fillColor="#43A047"
+        android:pathData="M21,21 C28,21 37,25 43,32 C49,39 52,48 46,55 C42,60 38,55 35,48 C31,41 27,33 22,27 C20,24 20,22 21,21 Z"/>
+
+    <!-- Shadow Curve -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M35,48 C31,41 27,33 22,27 C20,24 20,22 21,21 C21,23 23,27 26,33 C29,40 34,47 41,53 C44,56 46,55 46,55 C42,60 38,55 35,48 Z"/>
+
+    <!-- Bright Glossy Highlight -->
+    <path
+        android:fillColor="#A5D6A7"
+        android:pathData="M24,24 C29,26 36,31 40,38 C42,41 41,42 39,40 C35,34 29,29 25,26 C24,25 24,24 24,24 Z"/>
+</vector>
