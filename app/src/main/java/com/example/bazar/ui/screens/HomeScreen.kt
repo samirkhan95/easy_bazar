@@ -43,6 +43,7 @@ import com.example.bazar.R
 import com.example.bazar.data.GroceryCategory
 import com.example.bazar.data.GroceryData
 import com.example.bazar.data.GroceryItem
+import com.example.bazar.data.getTodayDateBangla
 import com.example.bazar.ui.components.BazarAbstractBackground
 import com.example.bazar.ui.components.GroceryCard
 import com.example.bazar.ui.theme.AccentCheckGreen
@@ -96,6 +97,19 @@ fun HomeScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
+            // Today's Date Banner (Centered in Bangla: e.g. "আজ ২১ নভেম্বর, ২০২৬")
+            Text(
+                text = getTodayDateBangla(),
+                fontSize = 15.sp,
+                fontWeight = FontWeight.Bold,
+                color = BazarThemeColors.textSecondary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp, horizontal = 8.dp)
+                    .padding(bottom = 8.dp)
+            )
+
             // 1. Meat & Fish Top Row (2 wide cards side by side, matching reference)
             if (meatFishItems.isNotEmpty()) {
                 Row(
