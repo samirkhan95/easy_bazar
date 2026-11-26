@@ -56,7 +56,7 @@ import com.example.bazar.ui.theme.BazarThemeColors
  * Premium Grocery Card:
  * - Optimized food icon sizing for max text space.
  * - Text placed close to the food icon for clean alignment.
- * - Full non-truncated item names (e.g. "মুরগী", "মুরগির মশলা").
+ * - Full non-truncated item names (e.g. "মাছ", "মুরগি").
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -130,38 +130,38 @@ fun GroceryCard(
                 } else null,
             )
             .padding(
-                horizontal = if (isLargeHeaderCard) 8.dp else 6.dp,
+                horizontal = 8.dp,
                 vertical = if (isLargeHeaderCard) 6.dp else 4.dp,
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // 1. Food Illustration / Image (Compact & Clean)
+        // 1. Food Illustration / Image (Positioned snug on the left side)
         if (isLargeHeaderCard) {
             Box(
-                modifier = Modifier.size(38.dp),
+                modifier = Modifier.size(42.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
                     painter = painterResource(id = item.iconResId),
                     contentDescription = item.nameBangla,
-                    modifier = Modifier.size(34.dp),
+                    modifier = Modifier.size(38.dp),
                 )
             }
         } else {
             Box(
-                modifier = Modifier.size(32.dp),
+                modifier = Modifier.size(34.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
                     painter = painterResource(id = item.iconResId),
                     contentDescription = item.nameBangla,
-                    modifier = Modifier.size(28.dp),
+                    modifier = Modifier.size(30.dp),
                 )
             }
         }
 
-        // Tighter 4dp space brings text closer to icon
-        Spacer(modifier = Modifier.width(4.dp))
+        // Tighter spacer brings text right next to the icon on the left side
+        Spacer(modifier = Modifier.width(3.dp))
 
         // 2. Title and quantity display column
         Column(
@@ -257,7 +257,7 @@ fun GroceryCardPreview() {
                     modifier = Modifier.weight(1f),
                 )
                 GroceryCard(
-                    item = GroceryItem("2", "মুরগী", GroceryCategory.MEAT_FISH, R.drawable.ic_chicken, isSelected = true, quantityStepIndex = 1),
+                    item = GroceryItem("2", "মুরগি", GroceryCategory.MEAT_FISH, R.drawable.ic_chicken, isSelected = true, quantityStepIndex = 1),
                     onToggleSelect = {},
                     onIncreaseQuantity = {},
                     onDecreaseQuantity = {},
