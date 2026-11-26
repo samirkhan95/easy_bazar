@@ -20,7 +20,7 @@ data class BazarUiState(
     val items: List<GroceryItem> = GroceryData.getDefaultItems(),
     val historyRecords: List<ShoppingHistoryRecord> = emptyList(),
     val searchQuery: String = "",
-    val activeTab: Int = 0, // 0: Home, 1: List, 2: History, 3: Settings
+    val activeTab: Int = 0, // 0: Home, 1: List, 2: Settings
     val isDarkTheme: Boolean = false,
     val isAddCustomDialogVisible: Boolean = false,
     val boughtItemIds: Set<String> = emptySet(),

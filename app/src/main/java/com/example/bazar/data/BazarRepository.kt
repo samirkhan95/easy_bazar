@@ -80,7 +80,13 @@ class BazarRepository(context: Context?) {
                     )
                 )
             }
-            if (loadedItems.isEmpty()) GroceryData.getDefaultItems() else loadedItems
+            if (loadedItems.isEmpty()) {
+                GroceryData.getDefaultItems()
+            } else {
+                val loadedIds = loadedItems.map { it.id }.toSet()
+                val missingDefaults = GroceryData.getDefaultItems().filterNot { loadedIds.contains(it.id) }
+                loadedItems + missingDefaults
+            }
         } catch (e: Exception) {
             e.printStackTrace()
             GroceryData.getDefaultItems()

@@ -15,7 +15,7 @@ private val provider = GoogleFont.Provider(
     certificates = R.array.com_google_android_gms_fonts_certs,
 )
 
-val fontName = GoogleFont("Hind Siliguri")
+val fontName = GoogleFont("Noto Sans Bengali")
 
 val AppFontFamily = FontFamily(
     Font(googleFont = fontName, fontProvider = provider, weight = FontWeight.Normal),

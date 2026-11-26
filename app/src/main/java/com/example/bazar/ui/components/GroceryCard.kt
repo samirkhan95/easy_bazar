@@ -28,7 +28,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +36,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -51,6 +52,12 @@ import com.example.bazar.data.GroceryItem
 import com.example.bazar.ui.theme.BazarTheme
 import com.example.bazar.ui.theme.BazarThemeColors
 
+/**
+ * Premium Grocery Card:
+ * - Large food representations & larger font sizes.
+ * - Selection indicated cleanly by the rounded border & tinted background.
+ * - Original stacked Plus (+) and Minus (-) quantity controls on the right when selected.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GroceryCard(
@@ -67,35 +74,48 @@ fun GroceryCard(
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val scale by animateFloatAsState(
-        targetValue = if (isPressed) 0.96f else 1.0f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow),
+        targetValue = if (isPressed) 0.97f else 1.0f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
         label = "scale"
     )
 
     val animatedBgColor by animateColorAsState(
         targetValue = if (item.isSelected) BazarThemeColors.cardSelectedBg else BazarThemeColors.cardUnselectedBg,
-        animationSpec = tween(durationMillis = 200),
+        animationSpec = tween(durationMillis = 220),
         label = "bgColor"
     )
 
     val animatedBorderColor by animateColorAsState(
         targetValue = if (item.isSelected) BazarThemeColors.cardSelectedBorder else BazarThemeColors.cardUnselectedBorder,
-        animationSpec = tween(durationMillis = 200),
+        animationSpec = tween(durationMillis = 220),
         label = "borderColor"
     )
 
-    val cardShape = RoundedCornerShape(14.dp)
-    val cardHeight = if (isLargeHeaderCard) 62.dp else 52.dp
-    val imageSize = if (isLargeHeaderCard) 34.dp else 28.dp
+    // Decreased corner radius from 28dp pill shape to a clean, modern rounded box
+    val cardShape = if (isLargeHeaderCard) RoundedCornerShape(14.dp) else RoundedCornerShape(12.dp)
+    val cardHeight = if (isLargeHeaderCard) 86.dp else 58.dp
 
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(cardHeight)
             .scale(scale)
+            .shadow(
+                elevation = if (item.isSelected) 4.dp else 1.5.dp,
+                shape = cardShape,
+                ambientColor = Color.Black.copy(alpha = 0.04f),
+                spotColor = Color.Black.copy(alpha = 0.08f)
+            )
             .clip(cardShape)
             .background(animatedBgColor)
-            .border(width = 1.2.dp, color = animatedBorderColor, shape = cardShape)
+            .border(
+                width = if (item.isSelected) 1.8.dp else 1.dp,
+                color = animatedBorderColor,
+                shape = cardShape
+            )
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -110,19 +130,40 @@ fun GroceryCard(
                     }
                 } else null
             )
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .padding(
+                horizontal = if (isLargeHeaderCard) 14.dp else 10.dp,
+                vertical = if (isLargeHeaderCard) 8.dp else 6.dp
+            ),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Image thumbnail
-        Image(
-            painter = painterResource(id = item.iconResId),
-            contentDescription = item.nameBangla,
-            modifier = Modifier.size(imageSize)
-        )
+        // 1. Food Illustration / Image (Large & Representative)
+        if (isLargeHeaderCard) {
+            Box(
+                modifier = Modifier.size(width = 64.dp, height = 52.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = item.iconResId),
+                    contentDescription = item.nameBangla,
+                    modifier = Modifier.size(52.dp)
+                )
+            }
+        } else {
+            Box(
+                modifier = Modifier.size(46.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = item.iconResId),
+                    contentDescription = item.nameBangla,
+                    modifier = Modifier.size(42.dp)
+                )
+            }
+        }
 
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(if (isLargeHeaderCard) 10.dp else 8.dp))
 
-        // Title and quantity display column
+        // 2. Title and quantity display column
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.Center,
@@ -130,7 +171,7 @@ fun GroceryCard(
         ) {
             Text(
                 text = item.nameBangla,
-                fontSize = if (isLargeHeaderCard) 14.sp else 13.sp,
+                fontSize = if (isLargeHeaderCard) 18.sp else 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = BazarThemeColors.textPrimary,
                 maxLines = 1,
@@ -140,7 +181,7 @@ fun GroceryCard(
             if (item.isSelected) {
                 Text(
                     text = item.getCurrentQuantityText(),
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = BazarThemeColors.quantityText,
                     maxLines = 1,
@@ -149,10 +190,10 @@ fun GroceryCard(
             }
         }
 
-        Spacer(modifier = Modifier.width(2.dp))
-
-        // Minus & Plus quantity control buttons
+        // 3. Minus & Plus quantity control buttons (stacked as it was)
         if (item.isSelected) {
+            Spacer(modifier = Modifier.width(4.dp))
+
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp)
@@ -160,7 +201,7 @@ fun GroceryCard(
                 // Plus (+) button on top
                 Box(
                     modifier = Modifier
-                        .size(width = 24.dp, height = 19.dp)
+                        .size(width = 25.dp, height = 20.dp)
                         .clip(RoundedCornerShape(5.dp))
                         .background(BazarThemeColors.accent)
                         .clickable {
@@ -172,15 +213,15 @@ fun GroceryCard(
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = "Increase Quantity",
-                        tint = MaterialTheme.colorScheme.onSecondary,
-                        modifier = Modifier.size(13.dp)
+                        tint = Color.White,
+                        modifier = Modifier.size(15.dp)
                     )
                 }
 
                 // Minus (-) button on bottom
                 Box(
                     modifier = Modifier
-                        .size(width = 24.dp, height = 19.dp)
+                        .size(width = 25.dp, height = 20.dp)
                         .clip(RoundedCornerShape(5.dp))
                         .background(BazarThemeColors.accent.copy(alpha = 0.22f))
                         .clickable {
@@ -193,7 +234,7 @@ fun GroceryCard(
                         imageVector = Icons.Default.Remove,
                         contentDescription = "Decrease Quantity",
                         tint = BazarThemeColors.accent,
-                        modifier = Modifier.size(13.dp)
+                        modifier = Modifier.size(15.dp)
                     )
                 }
             }
@@ -205,24 +246,44 @@ fun GroceryCard(
 @Composable
 fun GroceryCardPreview() {
     BazarTheme {
-        Row(modifier = Modifier.padding(16.dp)) {
-            GroceryCard(
-                item = GroceryItem("1", "মাছ", GroceryCategory.MEAT_FISH, R.drawable.ic_fish, isSelected = false),
-                onToggleSelect = {},
-                onIncreaseQuantity = {},
-                onDecreaseQuantity = {},
-                isLargeHeaderCard = true,
-                modifier = Modifier.weight(1f)
-            )
-            Spacer(modifier = Modifier.width(12.dp))
-            GroceryCard(
-                item = GroceryItem("2", "হলুদ", GroceryCategory.SPICES, R.drawable.ic_turmeric, isSelected = true, quantityStepIndex = 1),
-                onToggleSelect = {},
-                onIncreaseQuantity = {},
-                onDecreaseQuantity = {},
-                isLargeHeaderCard = false,
-                modifier = Modifier.weight(1f)
-            )
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                GroceryCard(
+                    item = GroceryItem("1", "মাছ", GroceryCategory.MEAT_FISH, R.drawable.ic_fish, isSelected = false),
+                    onToggleSelect = {},
+                    onIncreaseQuantity = {},
+                    onDecreaseQuantity = {},
+                    isLargeHeaderCard = true,
+                    modifier = Modifier.weight(1f)
+                )
+                GroceryCard(
+                    item = GroceryItem("2", "মুরগি", GroceryCategory.MEAT_FISH, R.drawable.ic_chicken, isSelected = true, quantityStepIndex = 1),
+                    onToggleSelect = {},
+                    onIncreaseQuantity = {},
+                    onDecreaseQuantity = {},
+                    isLargeHeaderCard = true,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                GroceryCard(
+                    item = GroceryItem("3", "হলুদ", GroceryCategory.SPICES, R.drawable.ic_turmeric, isSelected = true, quantityStepIndex = 2),
+                    onToggleSelect = {},
+                    onIncreaseQuantity = {},
+                    onDecreaseQuantity = {},
+                    isLargeHeaderCard = false,
+                    modifier = Modifier.weight(1f)
+                )
+                GroceryCard(
+                    item = GroceryItem("4", "পেঁয়াজ", GroceryCategory.VEGETABLES, R.drawable.ic_onion, isSelected = false),
+                    onToggleSelect = {},
+                    onIncreaseQuantity = {},
+                    onDecreaseQuantity = {},
+                    isLargeHeaderCard = false,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
     }
 }

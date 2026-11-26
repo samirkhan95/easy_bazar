@@ -50,8 +50,10 @@ import com.example.bazar.R
 import com.example.bazar.data.GroceryCategory
 import com.example.bazar.data.GroceryItem
 import com.example.bazar.data.toBanglaDigits
+import com.example.bazar.ui.components.BazarAbstractBackground
 import com.example.bazar.ui.theme.BazarTheme
 import com.example.bazar.ui.theme.BazarThemeColors
+import androidx.compose.foundation.layout.PaddingValues
 
 @Composable
 fun ListScreen(
@@ -71,12 +73,12 @@ fun ListScreen(
         label = "shoppingProgress"
     )
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(BazarThemeColors.screenBackground)
-            .padding(16.dp)
-    ) {
+    BazarAbstractBackground(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
         // Summary Header Card with Progress Bar
         Card(
             modifier = Modifier
@@ -175,7 +177,8 @@ fun ListScreen(
             // Categorized & Serialized Shopping List
             LazyColumn(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                contentPadding = PaddingValues(bottom = 16.dp)
             ) {
                 itemsIndexed(selectedItems, key = { _, item -> item.id }) { index, item ->
                     val isBought = boughtItemIds.contains(item.id)
@@ -189,6 +192,7 @@ fun ListScreen(
             }
         }
     }
+}
 }
 
 @Composable

@@ -7,7 +7,7 @@ import java.util.Calendar
 enum class GroceryCategory(val titleBangla: String) {
     MEAT_FISH("মাছ ও মাংস"),
     SPICES("মসলা"),
-    VEGETABLES("সবজি"),
+    VEGETABLES("শাকসবজি"),
     ESSENTIALS("অন্যান্য")
 }
 
@@ -134,6 +134,17 @@ fun getQuantityStepsForItem(item: GroceryItem): List<String> {
             "৩ কেজি",
             "৪ কেজি",
             "৫ কেজি"
+        )
+
+        // Egg / ডিম
+        id in listOf("egg", "dim") || name.contains("ডিম") || name.contains("egg") -> listOf(
+            "৪ টি",
+            "৮ টি",
+            "১২ টি",
+            "১৬ টি",
+            "২০ টি",
+            "২৪ টি",
+            "৩০ টি"
         )
 
         // Oil / Tel (তেল)
@@ -311,7 +322,7 @@ object GroceryData {
         ),
         GroceryItem(
             id = "mixed_veg",
-            nameBangla = "সবজি",
+            nameBangla = "পালং শাক",
             category = GroceryCategory.VEGETABLES,
             iconResId = R.drawable.ic_spinach,
             isSelected = false,
@@ -347,6 +358,14 @@ object GroceryData {
             nameBangla = "লবণ",
             category = GroceryCategory.ESSENTIALS,
             iconResId = R.drawable.ic_salt,
+            isSelected = false,
+            quantityStepIndex = 0
+        ),
+        GroceryItem(
+            id = "egg",
+            nameBangla = "ডিম",
+            category = GroceryCategory.ESSENTIALS,
+            iconResId = R.drawable.ic_egg,
             isSelected = false,
             quantityStepIndex = 0
         ),

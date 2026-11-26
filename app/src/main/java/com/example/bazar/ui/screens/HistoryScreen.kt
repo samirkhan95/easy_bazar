@@ -1,9 +1,9 @@
 package com.example.bazar.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +31,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bazar.data.ShoppingHistoryRecord
+import com.example.bazar.data.toBanglaDigits
+import com.example.bazar.ui.components.BazarAbstractBackground
 import com.example.bazar.ui.theme.AccentCheckGreen
 import com.example.bazar.ui.theme.BazarTheme
 import com.example.bazar.ui.theme.BazarThemeColors
@@ -40,96 +42,98 @@ fun HistoryScreen(
     records: List<ShoppingHistoryRecord>,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(BazarThemeColors.screenBackground)
-            .padding(16.dp)
-    ) {
-        Text(
-            text = "Shopping History",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            color = BazarThemeColors.textPrimary
-        )
-        Spacer(modifier = Modifier.height(14.dp))
+    BazarAbstractBackground(modifier = modifier) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp)
+        ) {
+            Text(
+                text = "বাজারের ইতিহাস",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold,
+                color = BazarThemeColors.textPrimary
+            )
+            Spacer(modifier = Modifier.height(14.dp))
 
-        if (records.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .weight(1f),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Default.History,
-                        contentDescription = null,
-                        tint = BazarThemeColors.textSecondary.copy(alpha = 0.5f),
-                        modifier = Modifier.size(72.dp)
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = "No history recorded yet",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = BazarThemeColors.textPrimary
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = "Your saved shopping lists will appear here.",
-                        fontSize = 14.sp,
-                        color = BazarThemeColors.textSecondary,
-                        textAlign = TextAlign.Center
-                    )
+            if (records.isEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.History,
+                            contentDescription = null,
+                            tint = BazarThemeColors.textSecondary.copy(alpha = 0.5f),
+                            modifier = Modifier.size(72.dp)
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = "কোন ইতিহাস সংরক্ষিত নেই",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = BazarThemeColors.textPrimary
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Text(
+                            text = "আপনার সম্পন্ন করা তালিকা এখানে দেখা যাবে।",
+                            fontSize = 14.sp,
+                            color = BazarThemeColors.textSecondary,
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
-            }
-        } else {
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(records, key = { it.id }) { record ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(containerColor = BazarThemeColors.cardUnselectedBg),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 16.dp)
+                ) {
+                    items(records, key = { it.id }) { record ->
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = CardDefaults.cardColors(containerColor = BazarThemeColors.cardUnselectedBg),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.ShoppingBag,
-                                contentDescription = null,
-                                tint = AccentCheckGreen,
-                                modifier = Modifier.size(32.dp)
-                            )
-                            Spacer(modifier = Modifier.width(14.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = record.date,
-                                    fontSize = 14.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = BazarThemeColors.textPrimary
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.ShoppingBag,
+                                    contentDescription = null,
+                                    tint = AccentCheckGreen,
+                                    modifier = Modifier.size(32.dp)
                                 )
-                                Spacer(modifier = Modifier.height(4.dp))
+                                Spacer(modifier = Modifier.width(14.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = record.date,
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = BazarThemeColors.textPrimary
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = record.itemsSummary,
+                                        fontSize = 14.sp,
+                                        color = BazarThemeColors.textSecondary,
+                                        maxLines = 2
+                                    )
+                                }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = record.itemsSummary,
-                                    fontSize = 14.sp,
-                                    color = BazarThemeColors.textSecondary,
-                                    maxLines = 2
+                                    text = "${toBanglaDigits(record.itemCount)} টি আইটেম",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = AccentCheckGreen
                                 )
                             }
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Text(
-                                text = "${record.itemCount} items",
-                                fontSize = 13.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = AccentCheckGreen
-                            )
                         }
                     }
                 }

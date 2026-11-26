@@ -9,12 +9,12 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = DarkGreenHeader,
+    primary = DarkHeaderBg,
     onPrimary = Color.White,
     primaryContainer = DarkCardSelectedBg,
     onPrimaryContainer = DarkTextPrimary,
     secondary = DarkAccentGreen,
-    onSecondary = DarkNavySlate,
+    onSecondary = DarkHeaderBg,
     background = DarkScreenBackground,
     surface = DarkCardUnselectedBg,
     surfaceVariant = DarkCardUnselectedBorder,
@@ -25,7 +25,7 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = DarkGreenHeader,
+    primary = ForestGreenHeader,
     onPrimary = Color.White,
     primaryContainer = CardSelectedBg,
     onPrimaryContainer = TextPrimary,
@@ -93,25 +93,30 @@ object BazarThemeColors {
     val headerBg: Color
         @Composable
         @ReadOnlyComposable
-        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkHeaderBg else DarkGreenHeader
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkHeaderBg else ForestGreenHeader
 
     val navBg: Color
         @Composable
         @ReadOnlyComposable
-        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkNavBg else DarkGreenHeader
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkNavBg else ForestGreenNav
 
     val navSelectedPill: Color
         @Composable
         @ReadOnlyComposable
-        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkNavSelectedPill else NavSelectedPill
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkNavSelectedPill else ForestGreenNavSelected
 
     val quantityText: Color
         @Composable
         @ReadOnlyComposable
-        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkAccentGreen else MainTeal
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkAccentGreen else AccentCheckGreen
 
     val accent: Color
         @Composable
         @ReadOnlyComposable
-        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkAccentGreen else MainTeal
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) DarkAccentGreen else AccentCheckGreen
+
+    val circleUncheckedBorder: Color
+        @Composable
+        @ReadOnlyComposable
+        get() = if (MaterialTheme.colorScheme.background == DarkScreenBackground) Color(0xFF38664B) else CircleUncheckedBorder
 }

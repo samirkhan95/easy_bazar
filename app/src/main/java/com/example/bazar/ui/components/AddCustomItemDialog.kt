@@ -44,6 +44,13 @@ fun AddCustomItemDialog(
             OutlinedTextField(
                 value = itemName,
                 onValueChange = { itemName = it },
+                placeholder = {
+                    Text(
+                        text = "যেমন: আলু, টমেটো...",
+                        color = BazarThemeColors.textSecondary.copy(alpha = 0.6f),
+                        fontSize = 14.sp
+                    )
+                },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth(),

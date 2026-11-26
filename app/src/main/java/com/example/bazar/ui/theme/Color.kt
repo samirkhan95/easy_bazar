@@ -2,42 +2,43 @@ package com.example.bazar.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Brand Color Palette requested by user:
-// Main: #0B5563
-// Others: #3E5641, #3B7080, #002A32
-val MainTeal = Color(0xFF0B5563)
-val ForestGreen = Color(0xFF3E5641)
-val MediumTeal = Color(0xFF3B7080)
-val DarkNavySlate = Color(0xFF002A32)
+// Reference Brand Palette (Rich Forest Green & Organic Sage Theme)
+val ForestGreenHeader = Color(0xFF0F4C28)     // Deep rich forest green header & nav
+val ForestGreenNav = Color(0xFF0F4C28)
+val ForestGreenNavSelected = Color(0xFF1E6B3B) // Pill highlight behind active nav icon
+val AccentCheckGreen = Color(0xFF1E824C)       // Vivid green checkmark circle
 
 // Light Theme Colors
-val DarkGreenHeader = MainTeal
-val DarkGreenNav = MainTeal
-val NavSelectedPill = MediumTeal
+val ScreenBackground = Color(0xFFF4F8F4)       // Soft organic off-white
+val AbstractShapeTone1 = Color(0xFFE2EFE5)     // Pastel sage tone 1
+val AbstractShapeTone2 = Color(0xFFD6EAD9)     // Pastel sage tone 2
+val AbstractShapeTone3 = Color(0xFFEAF5EC)     // Pastel sage tone 3
 
-val CardSelectedBg = Color(0xFFE4F1F4)
-val CardSelectedBorder = MainTeal
-val CardUnselectedBg = Color(0xFFFFFFFF)
-val CardUnselectedBorder = Color(0xFFD4E3E6)
+val CardSelectedBg = Color(0xFFD7F2DE)         // Soft light green tint when selected
+val CardSelectedBorder = Color(0xFF7CC48D)     // Fresh green border when selected
+val CardUnselectedBg = Color(0xFFFFFFFF)       // Crisp soft white card
+val CardUnselectedBorder = Color(0xFFE0ECE2)   // Subtle delicate border when unselected
 
-val ScreenBackground = Color(0xFFF0F6F7)
-val TextPrimary = DarkNavySlate
-val TextSecondary = ForestGreen
-
-val AccentCheckGreen = MainTeal
-val LightIconCircle = Color(0xFFE0ECEE)
+val TextPrimary = Color(0xFF132A1E)            // Deep charcoal forest green text
+val TextSecondary = Color(0xFF456B54)          // Muted sage secondary text
+val CircleUncheckedBorder = Color(0xFFA2BDA9)  // Ring border for unselected checkbox
 
 // Dark Theme Colors
-val DarkScreenBackground = Color(0xFF001A1F)
-val DarkHeaderBg = DarkNavySlate
-val DarkNavBg = DarkNavySlate
-val DarkNavSelectedPill = MainTeal
+val DarkScreenBackground = Color(0xFF071B11)   // Deep dark forest night
+val DarkHeaderBg = Color(0xFF0A2E1A)
+val DarkNavBg = Color(0xFF0A2E1A)
+val DarkNavSelectedPill = Color(0xFF195030)
 
-val DarkCardUnselectedBg = Color(0xFF00333D)
-val DarkCardUnselectedBorder = MainTeal
-val DarkCardSelectedBg = MainTeal
-val DarkCardSelectedBorder = MediumTeal
+val DarkAbstractShapeTone1 = Color(0xFF0D2C1D)
+val DarkAbstractShapeTone2 = Color(0xFF0F3222)
+val DarkAbstractShapeTone3 = Color(0xFF0A2417)
 
-val DarkTextPrimary = Color(0xFFEBF7F9)
-val DarkTextSecondary = Color(0xFF94B5BD)
-val DarkAccentGreen = Color(0xFF7CE2B5)
+val DarkCardUnselectedBg = Color(0xFF0E2519)
+val DarkCardUnselectedBorder = Color(0xFF1B402C)
+val DarkCardSelectedBg = Color(0xFF17472A)
+val DarkCardSelectedBorder = Color(0xFF338354)
+
+val DarkTextPrimary = Color(0xFFEAF6EE)
+val DarkTextSecondary = Color(0xFF8BB79C)
+val DarkAccentGreen = Color(0xFF5CD68D)
+

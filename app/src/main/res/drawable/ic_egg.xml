@@ -1,0 +1,46 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="64dp"
+    android:height="64dp"
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <!-- Base ground shadow -->
+    <path
+        android:fillColor="#1A000000"
+        android:pathData="M16,54 C16,50 48,50 48,54 C48,58 16,58 16,54 Z"/>
+
+    <!-- Left Egg (secondary egg behind) -->
+    <!-- Base dark shell -->
+    <path
+        android:fillColor="#BA7A48"
+        android:pathData="M18,36 C18,22 28,14 36,22 C44,30 42,48 34,52 C24,56 18,48 18,36 Z"/>
+    <!-- Shell midtone -->
+    <path
+        android:fillColor="#D89966"
+        android:pathData="M20,36 C20,24 28,17 34,24 C40,31 38,46 32,50 C24,53 20,46 20,36 Z"/>
+    <!-- Highlight -->
+    <path
+        android:fillColor="#F0C6A5"
+        android:pathData="M24,30 C24,24 28,20 32,24 C34,27 34,32 30,34 C26,35 24,34 24,30 Z"/>
+
+    <!-- Main Front Egg -->
+    <!-- Shadow side of front egg -->
+    <path
+        android:fillColor="#A26233"
+        android:pathData="M28,34 C28,16 46,12 50,26 C54,40 50,54 38,54 C28,54 28,44 28,34 Z"/>
+    <!-- Main shell warm brown -->
+    <path
+        android:fillColor="#CB8B57"
+        android:pathData="M30,34 C30,18 46,14 49,27 C52,40 48,52 38,52 C30,52 30,44 30,34 Z"/>
+    <!-- Shell warm gradient/highlight body -->
+    <path
+        android:fillColor="#E2A979"
+        android:pathData="M32,34 C32,21 44,18 47,28 C50,38 46,49 38,49 C32,49 32,42 32,34 Z"/>
+    <!-- Soft specular highlight glow -->
+    <path
+        android:fillColor="#FCE7D6"
+        android:pathData="M35,28 C35,22 41,20 43,26 C45,31 43,36 39,36 C36,36 35,32 35,28 Z"/>
+    <!-- Tiny specular dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,25 A2,2 0 1,0 38,29 A2,2 0 1,0 38,25 Z"/>
+</vector>

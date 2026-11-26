@@ -1,12 +1,7 @@
 package com.example.bazar.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,14 +16,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -54,7 +43,7 @@ import com.example.bazar.R
 import com.example.bazar.data.GroceryCategory
 import com.example.bazar.data.GroceryData
 import com.example.bazar.data.GroceryItem
-import com.example.bazar.data.toBanglaDigits
+import com.example.bazar.ui.components.BazarAbstractBackground
 import com.example.bazar.ui.components.GroceryCard
 import com.example.bazar.ui.theme.AccentCheckGreen
 import com.example.bazar.ui.theme.BazarTheme
@@ -68,24 +57,15 @@ fun Modifier.drawScrollbar(
     drawContent()
     if (state.maxValue > 0) {
         val viewHeight = size.height
-        val contentHeight = viewHeight + state.maxValue
-        val scrollbarHeight = (viewHeight * (viewHeight / contentHeight)).coerceIn(40.dp.toPx(), 72.dp.toPx())
+        val totalContentHeight = viewHeight + state.maxValue
+        val scrollbarHeight = ((viewHeight / totalContentHeight) * viewHeight).coerceAtLeast(30.dp.toPx())
         val scrollbarOffsetY = (state.value.toFloat() / state.maxValue) * (viewHeight - scrollbarHeight)
 
-        // Subtle track
         drawRoundRect(
-            color = color.copy(alpha = 0.12f),
-            topLeft = Offset(size.width - width.toPx() - 2.dp.toPx(), 0f),
-            size = Size(width.toPx(), viewHeight),
-            cornerRadius = CornerRadius(width.toPx() / 2, width.toPx() / 2)
-        )
-
-        // Smooth thumb
-        drawRoundRect(
-            color = color.copy(alpha = 0.65f),
+            color = color.copy(alpha = 0.45f),
             topLeft = Offset(size.width - width.toPx() - 2.dp.toPx(), scrollbarOffsetY),
             size = Size(width.toPx(), scrollbarHeight),
-            cornerRadius = CornerRadius(width.toPx() / 2, width.toPx() / 2)
+            cornerRadius = CornerRadius(2.dp.toPx())
         )
     }
 }
@@ -108,65 +88,51 @@ fun HomeScreen(
     val vegItems = items.filter { it.category == GroceryCategory.VEGETABLES }
     val essentialItems = items.filter { it.category == GroceryCategory.ESSENTIALS }
 
-    val selectedCount = items.count { it.isSelected }
-
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(BazarThemeColors.screenBackground)
-    ) {
+    BazarAbstractBackground(modifier = modifier) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .drawScrollbar(scrollState, color = BazarThemeColors.quantityText)
                 .verticalScroll(scrollState)
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-                .padding(bottom = if (selectedCount > 0) 65.dp else 0.dp)
+                .padding(horizontal = 14.dp, vertical = 10.dp)
         ) {
-            // Today's Date Banner (Centered in Bangla)
-            Text(
-                text = com.example.bazar.data.getTodayDateBangla(),
-                fontSize = 15.sp,
-                fontWeight = FontWeight.Bold,
-                color = BazarThemeColors.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 12.dp)
-            )
+            // 1. Meat & Fish Top Row (2 wide cards side by side, matching reference)
+            if (meatFishItems.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    meatFishItems.forEach { item ->
+                        GroceryCard(
+                            item = item,
+                            onToggleSelect = onToggleSelect,
+                            onIncreaseQuantity = onIncreaseQuantity,
+                            onDecreaseQuantity = onDecreaseQuantity,
+                            isLargeHeaderCard = true,
+                            onDeleteItem = { id -> itemToDelete = items.find { it.id == id } },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
 
-            // 1. Meat & Fish Top Row (2 wide cards side by side)
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            // 2. Section Headers & 2 Columns (Spices on left, Vegetables on right)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                meatFishItems.forEach { item ->
-                    GroceryCard(
-                        item = item,
-                        onToggleSelect = onToggleSelect,
-                        onIncreaseQuantity = onIncreaseQuantity,
-                        onDecreaseQuantity = onDecreaseQuantity,
-                        isLargeHeaderCard = true,
-                        onDeleteItem = { id -> itemToDelete = items.find { it.id == id } },
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // 2. Spices Section ("মসলা") & Vegetables Section ("শাকসবজি ও অন্যান্য")
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
                 // Left Column: Spices ("মসলা")
                 Column(modifier = Modifier.weight(1f)) {
-                    SectionHeader(title = GroceryCategory.SPICES.titleBangla)
+                    SectionHeader(
+                        title = "মসলা",
+                        iconRes = R.drawable.ic_turmeric
+                    )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                         spiceItems.forEach { item ->
                             GroceryCard(
                                 item = item,
@@ -180,13 +146,16 @@ fun HomeScreen(
                     }
                 }
 
-                // Right Column: Vegetables & Others ("সবজি")
+                // Right Column: Vegetables ("শাকসবজি")
                 Column(modifier = Modifier.weight(1f)) {
-                    SectionHeader(title = GroceryCategory.VEGETABLES.titleBangla)
+                    SectionHeader(
+                        title = "শাকসবজি",
+                        iconRes = R.drawable.ic_spice_leaf
+                    )
 
                     Spacer(modifier = Modifier.height(8.dp))
 
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
                         vegItems.forEach { item ->
                             GroceryCard(
                                 item = item,
@@ -201,20 +170,48 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // 3. Essentials Row ("অন্যান্য")
+            // 3. Essentials Section ("অন্যান্য": চাল, ডাল, তেল, লবণ, ইত্যাদি)
             if (essentialItems.isNotEmpty()) {
-                SectionHeader(title = GroceryCategory.ESSENTIALS.titleBangla)
+                Spacer(modifier = Modifier.height(18.dp))
 
-                Spacer(modifier = Modifier.height(8.dp))
+                // Centered "অন্যান্য" Section Header
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.ic_spice_leaf),
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "অন্যান্য",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = BazarThemeColors.textPrimary
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(4.dp))
+                    HorizontalDivider(
+                        modifier = Modifier.fillMaxWidth(0.55f),
+                        thickness = 1.5.dp,
+                        color = BazarThemeColors.textPrimary.copy(alpha = 0.20f)
+                    )
+                }
 
                 val chunkSize = 2
                 essentialItems.chunked(chunkSize).forEach { rowItems ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(bottom = 8.dp),
+                            .padding(bottom = 9.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         rowItems.forEach { item ->
@@ -235,7 +232,8 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            // Bottom breathing space
+            Spacer(modifier = Modifier.height(16.dp))
         }
 
         // Delete Confirmation Dialog for Custom Items
@@ -289,7 +287,11 @@ fun HomeScreen(
 }
 
 @Composable
-fun SectionHeader(title: String, modifier: Modifier = Modifier) {
+fun SectionHeader(
+    title: String,
+    iconRes: Int,
+    modifier: Modifier = Modifier
+) {
     Column(
         modifier = modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -299,14 +301,14 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.Center
         ) {
             Image(
-                painter = painterResource(id = R.drawable.ic_spice_leaf),
+                painter = painterResource(id = iconRes),
                 contentDescription = null,
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(20.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
                 text = title,
-                fontSize = 17.sp,
+                fontSize = 15.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = BazarThemeColors.textPrimary
             )
@@ -314,8 +316,8 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(4.dp))
         HorizontalDivider(
             modifier = Modifier.fillMaxWidth(0.85f),
-            thickness = 2.dp,
-            color = BazarThemeColors.textPrimary.copy(alpha = 0.25f)
+            thickness = 1.5.dp,
+            color = BazarThemeColors.textPrimary.copy(alpha = 0.20f)
         )
     }
 }
