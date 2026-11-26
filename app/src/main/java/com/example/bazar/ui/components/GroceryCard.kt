@@ -54,9 +54,9 @@ import com.example.bazar.ui.theme.BazarThemeColors
 
 /**
  * Premium Grocery Card:
- * - Optimized food icon sizing for max text space.
- * - Text placed close to the food icon for clean alignment.
- * - Full non-truncated item names (e.g. "মাছ", "মুরগি").
+ * - Brand Theme Color #3E5641
+ * - Compact food icon sizing for max text space.
+ * - Text placed close to the food icon on the left.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -122,7 +122,7 @@ fun GroceryCard(
                     haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                     onToggleSelect(item.id)
                 },
-                onLongClick = if (item.isCustom && onDeleteItem != null) {
+                onLongClick = if (item.isCustom && (onDeleteItem != null)) {
                     {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                         onDeleteItem(item.id)
@@ -138,13 +138,13 @@ fun GroceryCard(
         // 1. Food Illustration / Image (Positioned snug on the left side)
         if (isLargeHeaderCard) {
             Box(
-                modifier = Modifier.size(42.dp),
+                modifier = Modifier.size(40.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
                     painter = painterResource(id = item.iconResId),
                     contentDescription = item.nameBangla,
-                    modifier = Modifier.size(38.dp),
+                    modifier = Modifier.size(36.dp),
                 )
             }
         } else {
@@ -155,7 +155,7 @@ fun GroceryCard(
                 Image(
                     painter = painterResource(id = item.iconResId),
                     contentDescription = item.nameBangla,
-                    modifier = Modifier.size(30.dp),
+                    modifier = Modifier.size(28.dp),
                 )
             }
         }
